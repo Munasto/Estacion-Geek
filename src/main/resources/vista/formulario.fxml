@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.estaciongeek.controlador.FormularioController"
+      spacing="12" prefWidth="460">
+    <padding>
+        <Insets top="15" right="15" bottom="15" left="15"/>
+    </padding>
+
+    <Label fx:id="lblTitulo" text="Nuevo producto"
+           style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+    <!-- Datos comunes a todos los productos -->
+    <GridPane hgap="10" vgap="8">
+        <columnConstraints>
+            <ColumnConstraints minWidth="150"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+        <Label text="Tipo:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cbTipo" maxWidth="Infinity" promptText="Seleccione el tipo"
+                  GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+        <Label text="Código:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtCodigo" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+        <Label text="Título:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtTitulo" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+        <Label text="Género:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cbGenero" maxWidth="Infinity" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+        <Label text="Año de lanzamiento:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtAnio" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+        <Label text="Precio base:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtPrecio" promptText="Ej: 29.99" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+        <Label text="Tamaño (GB):" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtTamanio" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+        <Label text="Estudio:" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cbEstudio" maxWidth="Infinity" GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <Separator/>
+
+    <!-- Datos específicos: solo se ve el panel del tipo elegido -->
+    <GridPane fx:id="panelJuego" hgap="10" vgap="8">
+        <columnConstraints>
+            <ColumnConstraints minWidth="150"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+        <Label text="Clasificación:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cbClasificacion" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+        <Label text="Modo de juego:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cbModoJuego" maxWidth="Infinity" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <GridPane fx:id="panelDlc" hgap="10" vgap="8">
+        <columnConstraints>
+            <ColumnConstraints minWidth="150"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+        <Label text="Tipo de contenido:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cbTipoContenido" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+        <Label text="Horas de contenido:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtHoras" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <GridPane fx:id="panelAcceso" hgap="10" vgap="8">
+        <columnConstraints>
+            <ColumnConstraints minWidth="150"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+        <Label text="Porcentaje de avance:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtAvance" promptText="0 a 100" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+        <Label text="Meses para lanzamiento:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtMeses" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Cancelar" cancelButton="true" onAction="#cancelar"/>
+        <Button text="Guardar" defaultButton="true" onAction="#guardar"/>
+    </HBox>
+</VBox>

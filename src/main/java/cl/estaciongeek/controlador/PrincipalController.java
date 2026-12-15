@@ -17,6 +17,11 @@ import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
+import java.io.IOException;
 
 import java.util.Optional;
 
@@ -78,7 +83,48 @@ public class PrincipalController {
             mostrarError("No se pudo cargar el catálogo", e.getMessage());
         }
     }
+    @FXML
+    private void nuevoProducto() {
+        abrirFormulario(null);
+    }
 
+    @FXML
+    private void editarProducto() {
+        ProductoDigital seleccionado = tablaProductos.getSelectionModel().getSelectedItem();
+        if (seleccionado == null) {
+            mostrarAviso("Seleccione un producto de la tabla.");
+            return;
+        }
+        abrirFormulario(seleccionado);
+    }
+
+    // Abre el formulario como ventana modal: la principal queda bloqueada hasta cerrarlo
+    private void abrirFormulario(ProductoDigital producto) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/vista/formulario.fxml"));
+            Scene escena = new Scene(loader.load());
+
+            FormularioController formulario = loader.getController();
+            formulario.setRepositorio(repositorio);      // mismo Repository, sin crear DAO nuevos
+            if (producto != null) {
+                formulario.prepararEdicion(producto);
+            }
+
+            Stage ventana = new Stage();
+            ventana.setTitle(producto == null ? "Nuevo producto" : "Editar producto");
+            ventana.initOwner(tablaProductos.getScene().getWindow());
+            ventana.initModality(Modality.WINDOW_MODAL);
+            ventana.setResizable(false);
+            ventana.setScene(escena);
+            ventana.showAndWait();                       // espera hasta que se cierre
+
+            cargarProductos();                           // refresca la tabla desde MySQL
+        } catch (IOException e) {
+            mostrarError("No se pudo abrir el formulario", e.getMessage());
+        } catch (PersistenciaException e) {
+            mostrarError("No se pudieron cargar los estudios", e.getMessage());
+        }
+    }
     @FXML
     private void avanzarEstado() {
         ProductoDigital seleccionado = tablaProductos.getSelectionModel().getSelectedItem();
