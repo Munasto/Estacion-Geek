@@ -158,12 +158,12 @@ public class FormularioController {
             j.setModoJuego(modo);
         } else if (p instanceof ExpansionDLC dlc) {
             TipoContenido contenido = Validador.seleccion(cbTipoContenido.getValue(), "Tipo de contenido");
-            int horas = Validador.entero(txtHoras.getText(), "Horas de contenido", 1, 500);
+            int horas = Validador.entero(txtHoras.getText(), "Horas de contenido", 1, 200);
             aplicarComunes(dlc, d);
             dlc.setTipoContenido(contenido);
             dlc.setHorasContenido(horas);
         } else if (p instanceof AccesoAnticipado a) {
-            int avance = Validador.entero(txtAvance.getText(), "Porcentaje de avance", 0, 100);
+            int avance = Validador.entero(txtAvance.getText(), "Porcentaje de avance", 0, 99);
             int meses = Validador.entero(txtMeses.getText(), "Meses para lanzamiento", 1, 36);
             aplicarComunes(a, d);
             a.setPorcentajeAvance(avance);
@@ -172,12 +172,11 @@ public class FormularioController {
     }
 
     private DatosComunes leerDatosComunes() throws ValidacionException {
-        String titulo = Validador.texto(txtTitulo.getText(), "Título", 2, 100);
+        String titulo = Validador.texto(txtTitulo.getText(), "Título", 2, 80);
         Genero genero = Validador.seleccion(cbGenero.getValue(), "Género");
-        int anio = Validador.entero(txtAnio.getText(), "Año de lanzamiento",
-                1980, Validador.anioActual() + 2);
+        int anio = Validador.entero(txtAnio.getText(), "Año de lanzamiento", 2000, Validador.anioActual());
         double precio = Validador.decimal(txtPrecio.getText(), "Precio base", 0.99, 149.99);
-        double tamanio = Validador.decimal(txtTamanio.getText(), "Tamaño (GB)", 0.1, 500);
+        double tamanio = Validador.decimal(txtTamanio.getText(), "Tamaño (GB)", 0.5, 200);
         Estudio estudio = Validador.seleccion(cbEstudio.getValue(), "Estudio");
         return new DatosComunes(titulo, genero, anio, precio, tamanio, estudio);
     }

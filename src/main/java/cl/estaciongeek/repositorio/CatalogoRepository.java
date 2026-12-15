@@ -61,7 +61,16 @@ public class CatalogoRepository {
         return productoDAO.buscarPorCodigo(codigo);
     }
 
-    public void actualizarProducto(ProductoDigital producto) throws PersistenciaException {
+    public void actualizarProducto(ProductoDigital producto)
+            throws ValidacionException, PersistenciaException {
+        ProductoDigital actual = productoDAO.buscarPorCodigo(producto.getCodigo());
+        String nuevoEstudio = producto.getEstudio().getCodigoEstudio();
+        boolean cambiaDeEstudio = actual != null
+                && !actual.getEstudio().getCodigoEstudio().equals(nuevoEstudio);
+        if (cambiaDeEstudio && productoDAO.contarPorEstudio(nuevoEstudio) >= MAX_PRODUCTOS_POR_ESTUDIO) {
+            throw new LimiteExcedidoException("El estudio " + nuevoEstudio + " ya tiene "
+                    + MAX_PRODUCTOS_POR_ESTUDIO + " productos, que es el máximo permitido.");
+        }
         productoDAO.actualizar(producto);
     }
 
