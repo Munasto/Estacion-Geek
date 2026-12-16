@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 15-12-2026 a las 22:59:19
+-- Tiempo de generación: 16-12-2026 a las 01:03:45
 -- Versión del servidor: 10.11.19-MariaDB
 -- Versión de PHP: 8.5.13
 
@@ -40,7 +40,7 @@ CREATE TABLE `acceso_anticipado` (
 --
 
 INSERT INTO `acceso_anticipado` (`codigo`, `porcentaje_avance`, `meses_lanzamiento`) VALUES
-('AA-0007', 40, 12);
+('AA-0007', 60, 12);
 
 -- --------------------------------------------------------
 
@@ -62,7 +62,7 @@ CREATE TABLE `estudio` (
 
 INSERT INTO `estudio` (`codigo_estudio`, `nombre`, `pais`, `correo`, `anio_fundacion`) VALUES
 ('EST-0001', 'SEGA - Creative Assembly', 'Japon', 'SEGA@support.test', 2012),
-('EST-0002', 'Nebula Games', 'Argentina', 'hola@nebulagames.test', 2018);
+('EST-0002', 'SEGA Latam', 'Chile', 'hola@SEGAlatam.test', 2018);
 
 -- --------------------------------------------------------
 
@@ -125,7 +125,7 @@ CREATE TABLE `producto` (
 --
 
 INSERT INTO `producto` (`codigo`, `tipo`, `titulo`, `genero`, `anio_lanzamiento`, `precio_base`, `tamanio_gb`, `estado`, `codigo_estudio`) VALUES
-('AA-0007', 'ACCESO_ANTICIPADO', 'Sonic Adventure 3', 'Aventura', 2026, 20.00, 8.3, 'En revisión', 'EST-0002'),
+('AA-0007', 'ACCESO_ANTICIPADO', 'Sonic Adventure 3', 'Aventura', 2026, 20.00, 8.3, 'Aprobado', 'EST-0002'),
 ('DLC-0042', 'DLC', 'SHOGUN 2 - Otomo Clan Pack', 'Estrategia', 2015, 10.00, 2.0, 'Aprobado', 'EST-0001'),
 ('JG-00123', 'JUEGO', 'Total War: Shogun 2', 'Estrategia', 2013, 30.00, 45.5, 'Publicado', 'EST-0001');
 
