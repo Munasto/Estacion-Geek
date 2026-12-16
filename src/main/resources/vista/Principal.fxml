@@ -42,6 +42,7 @@
             <padding>
                 <Insets top="10" right="15" bottom="15" left="15"/>
             </padding>
+            <Button text="Estudios" onAction="#abrirEstudios"/>
             <Button text="Nuevo" onAction="#nuevoProducto"/>
             <Button text="Editar" onAction="#editarProducto"/>
             <Button text="Avanzar estado" onAction="#avanzarEstado"/>

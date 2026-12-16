@@ -126,6 +126,27 @@ public class PrincipalController {
         }
     }
     @FXML
+    private void abrirEstudios() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/vista/estudios.fxml"));
+            Scene escena = new Scene(loader.load());
+
+            EstudiosController controladorEstudios = loader.getController();
+            controladorEstudios.setRepositorio(repositorio);
+
+            Stage ventana = new Stage();
+            ventana.setTitle("Estudios");
+            ventana.initOwner(tablaProductos.getScene().getWindow());
+            ventana.initModality(Modality.WINDOW_MODAL);
+            ventana.setScene(escena);
+            ventana.showAndWait();
+
+            cargarProductos();   // si se cambió el nombre de un estudio, la tabla lo refleja
+        } catch (IOException e) {
+            mostrarError("No se pudo abrir la ventana de estudios", e.getMessage());
+        }
+    }
+    @FXML
     private void avanzarEstado() {
         ProductoDigital seleccionado = tablaProductos.getSelectionModel().getSelectedItem();
         if (seleccionado == null) {

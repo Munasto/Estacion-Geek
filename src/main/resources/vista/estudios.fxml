@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.estaciongeek.controlador.EstudiosController"
+            prefWidth="950" prefHeight="450">
+    <top>
+        <Label text="Estudios desarrolladores" style="-fx-font-size: 20px; -fx-font-weight: bold;">
+            <BorderPane.margin>
+                <Insets top="15" right="15" bottom="5" left="15"/>
+            </BorderPane.margin>
+        </Label>
+    </top>
+    <center>
+        <TableView fx:id="tablaEstudios">
+            <BorderPane.margin>
+                <Insets top="5" right="5" bottom="15" left="15"/>
+            </BorderPane.margin>
+            <columns>
+                <TableColumn fx:id="colCodigo" text="Código" prefWidth="85"/>
+                <TableColumn fx:id="colNombre" text="Nombre" prefWidth="160"/>
+                <TableColumn fx:id="colPais" text="País" prefWidth="100"/>
+                <TableColumn fx:id="colCorreo" text="Correo" prefWidth="180"/>
+                <TableColumn fx:id="colAnio" text="Fundación" prefWidth="80"/>
+            </columns>
+        </TableView>
+    </center>
+    <right>
+        <VBox spacing="6" prefWidth="290">
+            <padding>
+                <Insets top="5" right="15" bottom="15" left="10"/>
+            </padding>
+            <Label fx:id="lblModo" text="Nuevo estudio" style="-fx-font-size: 15px; -fx-font-weight: bold;"/>
+            <Label text="Código:"/>
+            <TextField fx:id="txtCodigo" promptText="EST-0001"/>
+            <Label text="Nombre:"/>
+            <TextField fx:id="txtNombre"/>
+            <Label text="País de origen:"/>
+            <TextField fx:id="txtPais"/>
+            <Label text="Correo de contacto:"/>
+            <TextField fx:id="txtCorreo" promptText="contacto@estudio.test"/>
+            <Label text="Año de fundación:"/>
+            <TextField fx:id="txtAnio"/>
+            <HBox spacing="8" alignment="CENTER_RIGHT">
+                <padding>
+                    <Insets top="10"/>
+                </padding>
+                <Button text="Nuevo" onAction="#limpiarFormulario"/>
+                <Button text="Guardar" defaultButton="true" onAction="#guardar"/>
+                <Button text="Eliminar" onAction="#eliminar"/>
+            </HBox>
+        </VBox>
+    </right>
+</BorderPane>
